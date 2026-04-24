@@ -1,20 +1,47 @@
-<ion-header [translucent]="true">
+<ion-header class="ion-no-border">
   <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
+    <ion-title>Calculadora</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content>
+  <div class="calc-wrapper">
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+    <div class="display">
+      <div class="expression">{{ operador ? (numeroAnterior + ' ' + operador) : '' }}</div>
+      <div class="result" [class.small]="display.length > 9">{{ display }}</div>
+    </div>
+
+    <div class="keypad">
+      <!-- Fila 1 -->
+      <button class="btn btn-func" (click)="limpiar()">{{ display === '0' && !operador ? 'AC' : 'C' }}</button>
+      <button class="btn btn-func" (click)="toggleSign()">+/-</button>
+      <button class="btn btn-func" (click)="porcentaje()">%</button>
+      <button class="btn btn-op" [class.active]="operador === '/'" (click)="agregarOperacion('/')">÷</button>
+
+      <!-- Fila 2 -->
+      <button class="btn btn-num" (click)="agregarNumero('7')">7</button>
+      <button class="btn btn-num" (click)="agregarNumero('8')">8</button>
+      <button class="btn btn-num" (click)="agregarNumero('9')">9</button>
+      <button class="btn btn-op" [class.active]="operador === '*'" (click)="agregarOperacion('*')">×</button>
+
+      <!-- Fila 3 -->
+      <button class="btn btn-num" (click)="agregarNumero('4')">4</button>
+      <button class="btn btn-num" (click)="agregarNumero('5')">5</button>
+      <button class="btn btn-num" (click)="agregarNumero('6')">6</button>
+      <button class="btn btn-op" [class.active]="operador === '-'" (click)="agregarOperacion('-')">−</button>
+
+      <!-- Fila 4 -->
+      <button class="btn btn-num" (click)="agregarNumero('1')">1</button>
+      <button class="btn btn-num" (click)="agregarNumero('2')">2</button>
+      <button class="btn btn-num" (click)="agregarNumero('3')">3</button>
+      <button class="btn btn-op" [class.active]="operador === '+'" (click)="agregarOperacion('+')">+</button>
+
+      <!-- Fila 5 -->
+      <button class="btn btn-num btn-zero" (click)="agregarNumero('0')">0</button>
+      <button class="btn btn-num" (click)="agregarNumero('.')">.</button>
+      <button class="btn btn-op" (click)="calcular()">=</button>
+    </div>
+
   </div>
 </ion-content>
